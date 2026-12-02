@@ -1,19 +1,22 @@
 [project]
 name = "ak-plot-digitizer"
-version = "0.1.0"
-description = "Add your description here"
+version = "1.0.0"
+description = "Streamlit web app that extracts x-y data from images of graphs and exports it as CSV."
 readme = "README.md"
 authors = [
     { name = "Amitko16", email = "122315944+Amitko16@users.noreply.github.com" }
 ]
-requires-python = ">=3.14"
+requires-python = ">=3.10"
 dependencies = [
-    "streamlit>=1.68.0",
+    "numpy",
+    "pandas",
+    "pillow",
+    "streamlit>=1.50",
+    "streamlit-image-coordinates>=0.4.1",
 ]
 
-[project.scripts]
-ak-plot-digitizer = "ak_plot_digitizer:main"
+[dependency-groups]
+dev = ["pytest"]
 
-[build-system]
-requires = ["uv_build>=0.13.12,<0.14.0"]
-build-backend = "uv_build"
+[tool.uv]
+package = false
