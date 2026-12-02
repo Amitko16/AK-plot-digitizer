@@ -18,7 +18,7 @@ Bonus features:
   * Live table of the clicked points; editing it moves the marks on the image.
 
 Run locally:
-    streamlit run app.py
+    streamlit run src/app.py
 
 Dependencies are listed in requirements.txt (used by Streamlit Community Cloud).
 """
@@ -123,7 +123,7 @@ IMAGE_KEYS = ["image", "image_info", "image_hash", "image_name", "image_file_id"
 MISSING_PACKAGE_MESSAGE = (
     "Clicking on the image needs the package **streamlit-image-coordinates**, "
     "which isn't installed on this server. In your GitHub repo, make sure "
-    "`requirements.txt` (next to `app.py`) contains `streamlit-image-coordinates`, then reinstall it. "
+    "`requirements.txt` (at the top of the repo) contains `streamlit-image-coordinates`, then reinstall it. "
     "On Streamlit Community Cloud, open **Manage app → ⋮ → Reboot app**."
 )
 

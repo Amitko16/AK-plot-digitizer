@@ -5,15 +5,12 @@ Run with:  pytest
 
 import io
 import math
-import sys
-from pathlib import Path
 
 import numpy as np
 import pytest
 from PIL import Image
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import app  # noqa: E402
+import app  # src/app.py; pytest finds it through pythonpath in pyproject.toml
 
 # Pixel positions used for a simple, square plot: origin at (100, 400),
 # x-axis tick at (500, 400), y-axis tick at (100, 100).

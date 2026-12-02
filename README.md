@@ -39,14 +39,14 @@ With [uv](https://docs.astral.sh/uv/):
 
 ```bash
 uv sync
-uv run streamlit run app.py
+uv run streamlit run src/app.py
 ```
 
 Or with pip:
 
 ```bash
 pip install -r requirements.txt
-streamlit run app.py
+streamlit run src/app.py
 ```
 
 The app opens at <http://localhost:8501>.
@@ -55,7 +55,7 @@ The app opens at <http://localhost:8501>.
 
 1. Push this repository to GitHub.
 2. On [share.streamlit.io](https://share.streamlit.io), create a new app from the repository with
-   `app.py` as the main file. `requirements.txt` installs the dependencies.
+   `src/app.py` as the main file. `requirements.txt` installs the dependencies.
 
 ## Tests
 
@@ -69,9 +69,20 @@ CSV layout, table editing and loading each supported image format.
 ## Project layout
 
 ```
-app.py                  the Streamlit app
-requirements.txt        dependencies for pip / Streamlit Community Cloud
-pyproject.toml, uv.lock dependencies for uv
-tests/                  pytest tests
-examples/               sample graph image for trying the app
+AK-plot-digitizer/
+├── src/
+│   └── app.py                   the Streamlit app (all of the code)
+├── tests/
+│   └── test_digitizer.py        pytest tests
+├── examples/
+│   └── sample_linear_plot.png   sample graph for trying the app
+├── README.md                    this file
+├── requirements.txt             dependencies for pip / Streamlit Community Cloud
+├── pyproject.toml               project settings and dependencies for uv and pytest
+├── uv.lock                      exact dependency versions for uv
+├── .python-version              Python version used by uv
+└── .gitignore                   files git leaves out
 ```
+
+The files at the top level stay there because GitHub, pip, uv and Streamlit Community Cloud look
+for them in the repository root.
